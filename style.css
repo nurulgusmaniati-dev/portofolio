@@ -1,0 +1,99 @@
+:root {
+    --primary: #256eb;
+    --bg: #0f172a;
+    --card: #le293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --trans:all 0.3s ease;
+}
+
+*{
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    font-family: 'segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body { background: var(--bg); color: var(--text); line-height: 1.6;}
+section { padding: 80px 8px; min-height: 100vh;}
+
+.heading { text-align: center; font-size: 2.2rem; margin-bottom: 40px;}
+.heading span, .logo span, .home-content h3, .about-text h3,
+.info-list strong, .skill-card i, .project-link { color: var(--primary); }
+
+.btn {
+    display: inline-block; padding: 12px 28px;
+    background: var(--primary); color: #fff;
+    border: 2px solid var(--primary); border-radius: 6px;
+    font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: var(--trans);
+}
+.btn:hover { background: transparent; color: var(--primary); }
+.btn-outline { background: transparent; color: var(--text); border-color: var(--muted);margin-left: 10px; }
+.btn-outline:hover {background: var(--muted); color: var(--bg); }
+
+.header {
+    position: fixed; top: 0; left: 0; width: 100%; padding: 20px 8%;
+    background: rgba(15, 23, 42, 0.95);backdrop-filter: blur(10px);
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.logo { font-size: 1.5rem; font-weight: 700; color: var(--text); text-decoration: none; }
+.navbar a { color: var(--muted); text-decoration: none; margin-left: 30px; font-weight: 500; transition: var(--trand); }
+.navbar a:hover, .navbar a.active, .social-links a:hover { color: var(--primary); }
+.manu-btn { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primay); }
+
+.home { display: flex; align-items: center; }
+.home-content h1 { font-size: 3.5rem; margin: 10px 0; }
+.home-content p {max-width: 600px; color:var(--muted); margin-bottom: 30px; font-size: 1.1rem; }
+
+.about-container { background: var(--card); padding: 40px; border-radius: 12px; max-width: 800px; margin: 0 auto; }
+.about-text p { color: var(--muted); margin-bottom: 20px; }
+.info-list p { margin-bottom: 8px; }
+
+.skills-grid, .projects-grid { display: grid; gap: 20px; grid-template-columns: repeat(outo-fit, minmax(220px, 1fr)); }
+.projects-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+
+.skill-card, .project-card {
+    background: var(--card); border-radius: 10px; padding: 25px;
+    transition: var(--trans);
+}
+.skill-card { padding: 30px 20px; text-align: center; }
+.skill-card:hover { transform: translateY(-5px); }
+.skill-card p, .project-info p, .footer p { color: var(--muted); font-size: 0.9rem; }
+
+.project-card { border: 1px solid rgba(255, 255, 255, 0.05); }
+.project-card:hover {border-color: var(--primary); }
+.project-info p { font-size: 0.95rem; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+.project-link { text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+
+.contact-form {max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+.input-box { display: flex; gap: 15px; }
+.input-box input, .contact-from input, .contact-from textarea {
+    width: 100%; padding: 14px; background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px;
+    color: var(--text); outline: none;
+}
+.contact-form textarea { resize: none; }
+.input-box input:focus, .contact-form input:focus, .contact-form textarea:focus { border-color: var(primary); }
+
+.footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 25px 8%; background: var(--card); border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.social-links a { color: var(--text); font-size: 1.2rem; margin-left: 15px; transition: var(--trans); }
+
+@media (max-width: 768px) {
+    .menu-btn { display: block; }
+    .navbar {
+        position: absolute; top: 100%; left: 0; width: 100%;
+        background: var(--card); display: flex; flex-direction: column;
+        padding: 20px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); 
+        transition: var(--trans);
+    }
+    .navbar.active {clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    .navbar a { margin: 12px 25px; }
+    .home-content h1 { font-size: 2.5rem; }
+    .input-box, .footer { flex-direction: column; }
+    .footer { gap: 15px; text-align: center; }
+}
